@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemática Divertida - 7º Ano</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f9ff;
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: white;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+        
+        .topics-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .topic {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            width: 100%;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border: 2px solid #4facfe;
+        }
+        
+        .topic:hover {
+            transform: translateY(-5px);
+        }
+        
+        .topic h2 {
+            color: #3498db;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .topic h2 span {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .info-section {
+            margin-bottom: 15px;
+        }
+        
+        .info-section h3 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-section h3 span {
+            margin-right: 8px;
+        }
+        
+        .visual-aid {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .interactive-area {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        input {
+            padding: 8px;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            margin: 5px;
+            width: 80px;
+        }
+        
+        .fraction {
+            display: inline-block;
+            text-align: center;
+            margin: 0 10px;
+        }
+        
+        .numerator, .denominator {
+            padding: 5px;
+        }
+        
+        .fraction-line {
+            border-top: 2px solid #3498db;
+            display: block;
+            margin: 2px 0;
+        }
+        
+        .angle-visual {
+            width: 120px;
+            height: 120px;
+            margin: 10px auto;
+            position: relative;
+            background: #e3f2fd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .angle-line {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 80px;
+            height: 3px;
+            background-color: #3498db;
+            transform-origin: left bottom;
+        }
+        
+        .triangle {
+            width: 0;
+            height: 0;
+            margin: 10px;
+            display: inline-block;
+        }
+        
+        .equilateral {
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 70px solid #4facfe;
+        }
+        
+        .isosceles {
+            border-left: 30px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 70px solid #00f2fe;
+        }
+        
+        .scalene {
+            border-left: 20px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 70px solid #3498db;
+        }
+        
+        .graph-container {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            margin: 15px 0;
+            padding: 0 10px;
+        }
+        
+        .graph-bar {
+            width: 40px;
+            background: linear-gradient(to top, #4facfe, #00f2fe);
+            margin: 0 5px;
+            position: relative;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+        }
+        
+        .graph-label {
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: white;
+            border-radius: 15px;
+        }
+        
+        @media (min-width: 768px) {
+            .topic {
+                width: 45%;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .topic {
+                width: 30%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Matemática Divertida - 7º Ano</h1>
+    </header>
+    
+    <div class="intro">
+        <p>Explore os conceitos matemáticos de forma interativa e visual!</p>
+    </div>
+    
+    <div class="topics-container">
+        <!-- Números Racionais -->
+        <div class="topic">
+            <h2><span>➗</span> Números Racionais</h2>
+            <div class="info-section">
+                <h3><span>❓</span> O que é?</h3>
+                <p>Números que podem ser representados como frações ou decimais, incluindo inteiros, frações e decimais finitos ou periódicos.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🎯</span> Para que serve?</h3>
+                <p>Para representar quantidades não inteiras, divisões não exatas e medidas precisas.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🏠</span> Aplicação no cotidiano</h3>
+                <p>Medir ingredientes, calcular tempo, representar probabilidades, preços com centavos.</p>
+            </div>
+            <div class="visual-aid">
+                <h3>Conversão entre formas:</h3>
+                <div class="fraction">
+                    <div class="numerator">3</div>
+                    <div class="fraction-line"></div>
+                    <div class="denominator">4</div>
+                </div>
+                <span>= 0,75 = 75%</span>
+            </div>
+            <div class="interactive-area">
+                <h3>Converta para decimal:</h3>
+                <p>2/5 = ?</p>
+                <button onclick="alert('2/5 = 0,4!')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Porcentagem -->
+        <div class="topic">
+            <h2><span>📈</span> Porcentagem</h2>
+            <div class="info-section">
+                <h3><span>❓</span> O que é?</h3>
+                <p>Razão centesimal (por cento) aplicada a aumentos, descontos e comparações.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🎯</span> Para que serve?</h3>
+                <p>Calcular descontos em compras, aumentos salariais, juros, e comparar partes de um todo.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🏠</span> Aplicação no cotidiano</h3>
+                <p>Promoções em lojas, cálculo de impostos, descontos em folha de pagamento, pesquisas estatísticas.</p>
+            </div>
+            <div class="visual-aid">
+                <h3>Exemplo de desconto:</h3>
+                <p>Produto: R$ 200,00</p>
+                <p>Desconto: 15%</p>
+                <p>Valor do desconto: R$ 30,00</p>
+                <p>Preço final: R$ 170,00</p>
+            </div>
+            <div class="interactive-area">
+                <h3>Calcule o aumento:</h3>
+                <p>Salário: R$ 1.200,00</p>
+                <p>Aumento: 8%</p>
+                <button onclick="alert('Aumento: R$ 96,00. Novo salário: R$ 1.296,00!')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Expressões Numéricas -->
+        <div class="topic">
+            <h2><span>🧮</span> Expressões Numéricas</h2>
+            <div class="info-section">
+                <h3><span>❓</span> O que é?</h3>
+                <p>Combinação de números, operações e sinais de associação que seguem uma ordem específica para resolução.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🎯</span> Para que serve?</h3>
+                <p>Resolver problemas complexos com múltiplas operações de forma organizada e precisa.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🏠</span> Aplicação no cotidiano</h3>
+                <p>Calcular orçamentos, resolver problemas com várias etapas, programação de computadores.</p>
+            </div>
+            <div class="visual-aid">
+                <h3>Ordem das operações:</h3>
+                <p>1. Parênteses ( )</p>
+                <p>2. Colchetes [ ]</p>
+                <p>3. Chaves { }</p>
+                <p>4. Potências e raízes</p>
+                <p>5. Multiplicação e divisão</p>
+                <p>6. Adição e subtração</p>
+            </div>
+            <div class="interactive-area">
+                <h3>Resolva a expressão:</h3>
+                <p>5 + 3 × (8 ÷ 2) = ?</p>
+                <button onclick="alert('5 + 3 × 4 = 5 + 12 = 17!')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Proporcionalidade -->
+        <div class="topic">
+            <h2><span>⚖️</span> Proporcionalidade</h2>
+            <div class="info-section">
+                <h3><span>❓</span> O que é?</h3>
+                <p>Relação de igualdade entre duas razões, resolvida através de regra de três.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🎯</span> Para que serve?</h3>
+                <p>Resolver problemas de escala, velocidade, conversão de unidades e distribuição proporcional.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🏠</span> Aplicação no cotidiano</h3>
+                <p>Receitas culinárias (aumentar/diminuir porções), mapas e escalas, cálculo de combustível em viagens.</p>
+            </div>
+            <div class="visual-aid">
+                <h3>Exemplo de regra de três:</h3>
+                <p>3 cadernos custam R$ 15,00</p>
+                <p>5 cadernos custam R$ ?</p>
+                <p>3/15 = 5/x → 3x = 75 → x = 25</p>
+            </div>
+            <div class="interactive-area">
+                <h3>Resolva com regra de três:</h3>
+                <p>2kg → R$ 8,00</p>
+                <p>5kg → R$ ?</p>
+                <button onclick="alert('2/8 = 5/x → 2x = 40 → x = 20. R$ 20,00!')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Equações do 1º Grau -->
+        <div class="topic">
+            <h2><span>⚔️</span> Equações do 1º Grau</h2>
+            <div class="info-section">
+                <h3><span>❓</span> O que é?</h3>
+                <p>Igualdade matemática com uma ou mais variáveis (incógnitas) elevadas ao expoente 1.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🎯</span> Para que serve?</h3>
+                <p>Resolver problemas onde uma quantidade é desconhecida, mas sabemos sua relação com outras quantidades.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🏠</span> Aplicação no cotidiano</h3>
+                <p>Calcular gastos mensais, determinar preços, dividir quantidades, resolver problemas de idade.</p>
+            </div>
+            <div class="visual-aid">
+                <h3>Exemplo de equação:</h3>
+                <p>2x + 5 = 15</p>
+                <p>2x = 15 - 5</p>
+                <p>2x = 10</p>
+                <p>x = 5</p>
+            </div>
+            <div class="interactive-area">
+                <h3>Resolva a equação:</h3>
+                <p>3x - 7 = 14</p>
+                <button onclick="alert('3x = 14 + 7 → 3x = 21 → x = 7!')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Geometria Plana -->
+        <div class="topic">
+            <h2><span>📐</span> Geometria Plana</h2>
+            <div class="info-section">
+                <h3><span>❓</span> O que é?</h3>
+                <p>Estudo das figuras bidimensionais, incluindo ângulos, triângulos, polígonos e cálculo de perímetro e área.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🎯</span> Para que serve?</h3>
+                <p>Compreender formas, tamanhos, posições relativas e propriedades das figuras no plano.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🏠</span> Aplicação no cotidiano</h3>
+                <p>Arquitetura, design, navegação, artes, cortes de tecido, projetos de engenharia.</p>
+            </div>
+            <div class="visual-aid">
+                <h3>Tipos de ângulos:</h3>
+                <div class="angle-visual">
+                    <div class="angle-line" style="transform: rotate(30deg);"></div>
+                </div>
+                <p>Agudo (< 90°) - Reto (90°) - Obtuso (> 90°)</p>
+            </div>
+            <div class="interactive-area">
+                <h3>Classifique o ângulo:</h3>
+                <p>Ângulo de 120°</p>
+                <button onclick="alert('Obtuso (maior que 90°)!')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Triângulos -->
+        <div class="topic">
+            <h2><span>🔺</span> Triângulos</h2>
+            <div class="info-section">
+                <h3><span>❓</span> O que é?</h3>
+                <p>Polígono de três lados e três ângulos, classificado pelos lados (equilátero, isósceles, escaleno) e pelos ângulos (acutângulo, retângulo, obtusângulo).</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🎯</span> Para que serve?</h3>
+                <p>Entender propriedades geométricas fundamentais, aplicadas em estruturas, suportes e designs estáveis.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🏠</span> Aplicação no cotidiano</h3>
+                <p>Estruturas de pontes e torres, suportes de prateleiras, designs de produtos, sinalização de trânsito.</p>
+            </div>
+            <div class="visual-aid">
+                <h3>Classificação por lados:</h3>
+                <div class="triangle equilateral"></div>
+                <div class="triangle isosceles"></div>
+                <div class="triangle scalene"></div>
+                <p>Equilátero | Isósceles | Escaleno</p>
+            </div>
+            <div class="interactive-area">
+                <h3>Que triângulo tem todos os lados iguais?</h3>
+                <button onclick="alert('Equilátero!')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Construções Geométricas -->
+        <div class="topic">
+            <h2><span>📏</span> Construções Geométricas</h2>
+            <div class="info-section">
+                <h3><span>❓</span> O que é?</h3>
+                <p>Técnicas para criar figuras geométricas precisas usando apenas régua e compasso.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🎯</span> Para que serve?</h3>
+                <p>Desenvolver habilidades de visualização espacial, precisão e compreensão das propriedades geométricas.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🏠</span> Aplicação no cotidiano</h3>
+                <p>Projetos de arquitetura, designs técnicos, artes, padronagens e marcenaria.</p>
+            </div>
+            <div class="visual-aid">
+                <h3>Construções básicas:</h3>
+                <p>• Mediatriz de um segmento</p>
+                <p>• Bissetriz de um ângulo</p>
+                <p>• Retas perpendiculares</p>
+                <p>• Retas paralelas</p>
+            </div>
+            <div class="interactive-area">
+                <h3>O que é uma bissetriz?</h3>
+                <button onclick="alert('Reta que divide um ângulo em duas partes iguais!')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Gráficos -->
+        <div class="topic">
+            <h2><span>📊</span> Gráficos</h2>
+            <div class="info-section">
+                <h3><span>❓</span> O que é?</h3>
+                <p>Representações visuais de dados através de setores (pizza), colunas ou linhas.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🎯</span> Para que serve?</h3>
+                <p>Visualizar e comparar dados de forma clara, identificar tendências e padrões.</p>
+            </div>
+            <div class="info-section">
+                <h3><span>🏠</span> Aplicação no cotidiano</h3>
+                <p>Noticiários, relatórios empresariais, pesquisas científicas, previsão do tempo, acompanhamento de investimentos.</p>
+            </div>
+            <div class="visual-aid">
+                <h3>Preferência por frutas:</h3>
+                <div class="graph-container">
+                    <div class="graph-bar" style="height: 80%;">
+                        <div class="graph-label">Maçã</div>
+                    </div>
+                    <div class="graph-bar" style="height: 60%;">
+                        <div class="graph-label">Banana</div>
+                    </div>
+                    <div class="graph-bar" style="height: 40%;">
+                        <div class="graph-label">Laranja</div>
+                    </div>
+                    <div class="graph-bar" style="height: 70%;">
+                        <div class="graph-label">Uva</div>
+                    </div>
+                </div>
+            </div>
+            <div class="interactive-area">
+                <h3>Qual fruta é mais preferida?</h3>
+                <button onclick="alert('Maçã!')">Ver resposta</button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Aula Interativa de Matemática - 7º Ano</p>
+        <p>Recursos adaptados para facilitar o aprendizado</p>
+    </footer>
+
+    <script>
+        // Script para adicionar interatividade adicional
+        document.addEventListener('DOMContentLoaded', function() {
+            // Adicionar comportamento de alternância para as seções
+            const infoSections = document.querySelectorAll('.info-section');
+            
+            infoSections.forEach(section => {
+                const heading = section.querySelector('h3');
+                const content = section.querySelector('p');
+                
+                heading.addEventListener('click', () => {
+                    content.style.display = content.style.display === 'none' ? 'block' : 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
